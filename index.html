@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08152b">
+  <meta name="description" content="SkyCast — live weather, hourly conditions and a seven-day forecast.">
+  <title>SkyCast — Live Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SkyCast home"><span class="brand-mark">✦</span> SKY<span>CAST</span></a>
+    <div class="top-actions">
+      <button class="unit-toggle" id="unitToggle" aria-label="Switch temperature unit"><span class="active" data-unit="c">°C</span><span data-unit="f">°F</span></button>
+      <button class="icon-button" id="locateBtn" title="Use my location" aria-label="Use my location">◎</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> LIVE WEATHER, RIGHT NOW</p>
+        <h1>Feel the <span>forecast.</span></h1>
+        <p class="intro">A clearer view of the sky, wherever you are.</p>
+      </div>
+      <form class="search" id="searchForm">
+        <span class="search-icon">⌕</span>
+        <input id="cityInput" type="search" placeholder="Search a city..." autocomplete="off" aria-label="Search city" value="Port Harcourt">
+        <button type="submit">Search <span>→</span></button>
+      </form>
+    </section>
+
+    <p class="status" id="status" role="status">Connecting to live weather…</p>
+
+    <section class="weather-layout" aria-live="polite">
+      <article class="current-card glass">
+        <div class="current-top">
+          <div><p class="eyebrow muted">CURRENT WEATHER</p><h2 id="placeName">Port Harcourt</h2><p class="date-line" id="localDate">Loading local time…</p></div>
+          <div class="weather-symbol" id="mainIcon" aria-hidden="true">☀</div>
+        </div>
+        <div class="temperature-row"><div class="temperature" id="temperature">--°</div><div class="condition"><strong id="condition">Loading…</strong><span id="highLow">H: --° &nbsp; L: --°</span></div></div>
+        <p class="feels">Feels like <strong id="feelsLike">--°</strong></p>
+        <div class="sun-track"><span>Today’s outlook</span><span id="sunSummary">Live conditions</span></div>
+      </article>
+
+      <article class="details-card glass">
+        <div class="section-heading"><div><p class="eyebrow muted">THE DETAILS</p><h3>Weather insights</h3></div><span class="sparkle">✧</span></div>
+        <div class="metrics">
+          <div class="metric"><span class="metric-icon">◌</span><div><small>Humidity</small><strong id="humidity">--%</strong></div></div>
+          <div class="metric"><span class="metric-icon">↗</span><div><small>Wind speed</small><strong id="wind">-- km/h</strong></div></div>
+          <div class="metric"><span class="metric-icon">☂</span><div><small>Rain chance</small><strong id="rain">--%</strong></div></div>
+          <div class="metric"><span class="metric-icon">☼</span><div><small>UV index</small><strong id="uv">--</strong></div></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="forecast-section glass">
+      <div class="section-heading"><div><p class="eyebrow muted">THE NEXT 24 HOURS</p><h3>Hourly forecast</h3></div><span class="section-note">A look ahead</span></div>
+      <div class="hourly-list" id="hourlyList"><div class="loading-line">Preparing your hourly forecast…</div></div>
+    </section>
+
+    <section class="forecast-section glass week-section">
+      <div class="section-heading"><div><p class="eyebrow muted">PLAN WITH CONFIDENCE</p><h3>7-day forecast</h3></div><span class="section-note">Coming days</span></div>
+      <div class="daily-list" id="dailyList"><div class="loading-line">Loading the week…</div></div>
+    </section>
+
+    <footer><span class="brand mini">✦ SKY<span>CAST</span></span><span>Weather data by Open-Meteo</span><span id="updatedAt">Waiting for update</span></footer>
+  </main>
+</body>
+</html>
